@@ -3,6 +3,13 @@
 The API loads `crop_yield_random_forest.joblib` from the project directory by default.
 Set `CROP_MODEL_PATH` to use a model stored elsewhere.
 
+Predictions are saved to `SmartCrop-database-main/smartcrop.db` by default.
+Set `CROP_DATABASE_PATH` to use another existing SQLite database file. On the first
+prediction, the API creates `PREDICTION` and `PREDICTION_RESULT` tables if they do
+not already exist. Each prediction row stores a snapshot of the submitted inputs,
+the model training years, and the weather note; result rows store each ranked crop
+and its probability.
+
 ## Install and run
 
 Use the same Python environment that matches the scikit-learn version used to train
@@ -13,7 +20,8 @@ python -m pip install -r requirements-api.txt
 python -m uvicorn api:app --host 127.0.0.1 --port 8000
 ```
 
-The service binds to localhost by default. Interactive API documentation is at
+Open `http://127.0.0.1:8000` for the Arabic/English web interface. The service
+binds to localhost by default. Interactive API documentation is at
 `http://127.0.0.1:8000/docs`.
 
 ## Endpoints
@@ -56,6 +64,7 @@ Example response:
 
 ```json
 {
+  "prediction_id": 1,
   "input_year": 2015,
   "top_predictions": [
     {

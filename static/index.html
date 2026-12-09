@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7ee">
+    <meta
+      name="description"
+      content="Smart Crop helps you explore crop recommendations using your soil, weather, and location information."
+    >
+    <title>Smart Crop | اختيار المحصول</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Smart Crop home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 27V14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M16 19c-6.2.1-9.2-3-9.2-8.5 5.6-.1 9.2 2.8 9.2 8.5Z" fill="currentColor" opacity=".8"/>
+            <path d="M16 15c.2-5.8 3.4-9 9.2-9 .1 5.6-2.9 9-9.2 9Z" fill="currentColor"/>
+            <path d="M10 27h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Smart Crop</span>
+      </a>
+      <nav class="header-actions" aria-label="Main navigation">
+        <a class="nav-link" href="#how-it-works" data-ar="طريقة الاستخدام" data-en="How it works">طريقة الاستخدام</a>
+        <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to English">
+          <span aria-hidden="true">文</span>
+          <span id="language-label">English</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <img
+          class="hero-image"
+          src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85"
+          alt=""
+          fetchpriority="high"
+        >
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <span class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span data-ar="زراعة أذكى، بخطوات أبسط" data-en="Smarter farming, made simple">زراعة أذكى، بخطوات أبسط</span>
+          </span>
+          <h1 id="hero-title" data-ar="اختيار المحصول المناسب يبدأ من أرضك" data-en="The right crop starts with your land">اختيار المحصول المناسب يبدأ من أرضك</h1>
+          <p data-ar="أدخل معلومات التربة والطقس، وسنساعدك على استكشاف أنسب المحاصيل لظروفك." data-en="Share your soil and weather details to explore crops that may suit your conditions.">أدخل معلومات التربة والطقس، وسنساعدك على استكشاف أنسب المحاصيل لظروفك.</p>
+          <a class="hero-cta" href="#prediction-form">
+            <span data-ar="ابدأ الآن" data-en="Get started">ابدأ الآن</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <div class="sun-badge" aria-hidden="true">
+          <span class="sun-icon">☀</span>
+          <span data-ar="قرارات تنمو معك" data-en="Grow with confidence">قرارات تنمو معك</span>
+        </div>
+      </section>
+
+      <section class="intro-section" id="how-it-works">
+        <div class="intro-copy">
+          <span class="section-kicker" data-ar="دليلك الزراعي" data-en="Your growing guide">دليلك الزراعي</span>
+          <h2 data-ar="ثلاث خطوات بسيطة" data-en="Three simple steps">ثلاث خطوات بسيطة</h2>
+          <p data-ar="مش محتاج خبرة تقنية. اكتب القيم المتاحة عندك، واحصل على اقتراحات واضحة." data-en="No technical knowledge needed. Enter the details you have and get clear suggestions.">مش محتاج خبرة تقنية. اكتب القيم المتاحة عندك، واحصل على اقتراحات واضحة.</p>
+        </div>
+        <ol class="steps-list">
+          <li>
+            <span class="step-number">01</span>
+            <span class="step-text" data-ar="أدخل بيانات أرضك" data-en="Add your land details">أدخل بيانات أرضك</span>
+          </li>
+          <li>
+            <span class="step-number">02</span>
+            <span class="step-text" data-ar="احصل على اقتراحات المحاصيل" data-en="See crop suggestions">احصل على اقتراحات المحاصيل</span>
+          </li>
+          <li>
+            <span class="step-number">03</span>
+            <span class="step-text" data-ar="قارن واختر الأنسب" data-en="Compare and choose">قارن واختر الأنسب</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="form-section" id="prediction-form" aria-labelledby="form-title">
+        <div class="form-heading">
+          <div>
+            <span class="section-kicker" data-ar="اقتراح المحاصيل" data-en="Crop recommendations">اقتراح المحاصيل</span>
+            <h2 id="form-title" data-ar="احكي لنا عن أرضك" data-en="Tell us about your land">احكي لنا عن أرضك</h2>
+            <p data-ar="املأ الحقول المطلوبة. استخدم وحدات القياس الموضحة بجانب كل قيمة." data-en="Fill in the required fields. Use the units shown next to each value.">املأ الحقول المطلوبة. استخدم وحدات القياس الموضحة بجانب كل قيمة.</p>
+          </div>
+          <span class="required-note"><span aria-hidden="true">*</span> <span data-ar="مطلوب" data-en="Required">مطلوب</span></span>
+        </div>
+
+        <form id="crop-form">
+          <fieldset class="form-group">
+            <legend>
+              <span class="group-icon" aria-hidden="true">⌖</span>
+              <span data-ar="الموقع والموسم" data-en="Location and season">الموقع والموسم</span>
+            </legend>
+            <p class="group-description" data-ar="حدد موقع الأرض والسنة والموسم الذي تريد معرفة المحاصيل المناسبة له." data-en="Tell us where your land is and which year and season to consider.">حدد موقع الأرض والسنة والموسم الذي تريد معرفة المحاصيل المناسبة له.</p>
+            <div class="field-grid">
+              <label class="field">
+                <span class="field-label" data-ar="السنة الزراعية" data-en="Crop year">السنة الزراعية</span>
+                <span class="field-help" data-ar="السنة التي تخطط للزراعة فيها" data-en="The year you plan to grow">السنة التي تخطط للزراعة فيها</span>
+                <span class="input-wrap">
+                  <input name="crop_year" type="number" min="1997" max="2100" step="1" placeholder="مثال: 2026" required>
+                  <span class="input-unit" data-ar="سنة" data-en="Year">سنة</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="الموسم الزراعي" data-en="Growing season">الموسم الزراعي</span>
+                <span class="field-help" data-ar="اختر الموسم الأقرب لموعد الزراعة" data-en="Choose the season closest to your planting time">اختر الموسم الأقرب لموعد الزراعة</span>
+                <select name="season" required>
+                  <option value="" selected disabled data-ar="اختر الموسم" data-en="Select a season">اختر الموسم</option>
+                  <option value="Autumn" data-ar="الخريف — Autumn" data-en="Autumn — الخريف">الخريف — Autumn</option>
+                  <option value="Kharif" data-ar="الخريف الموسمي — Kharif" data-en="Kharif — الخريف الموسمي">الخريف الموسمي — Kharif</option>
+                  <option value="Rabi" data-ar="الربيع الشتوي — Rabi" data-en="Rabi — الربيع الشتوي">الربيع الشتوي — Rabi</option>
+                  <option value="Summer" data-ar="الصيف — Summer" data-en="Summer — الصيف">الصيف — Summer</option>
+                  <option value="Whole Year" data-ar="طوال العام — Whole Year" data-en="Whole Year — طوال العام">طوال العام — Whole Year</option>
+                  <option value="Winter" data-ar="الشتاء — Winter" data-en="Winter — الشتاء">الشتاء — Winter</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="خط العرض" data-en="Latitude">خط العرض</span>
+                <span class="field-help" data-ar="موقعك شمال أو جنوب خط الاستواء" data-en="Your position north or south of the equator">موقعك شمال أو جنوب خط الاستواء</span>
+                <span class="input-wrap">
+                  <input name="centroid_lat" type="number" min="-90" max="90" step="any" placeholder="مثال: 30.04" required>
+                  <span class="input-unit">°</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="خط الطول" data-en="Longitude">خط الطول</span>
+                <span class="field-help" data-ar="موقعك شرق أو غرب خط الصفر" data-en="Your position east or west of zero longitude">موقعك شرق أو غرب خط الصفر</span>
+                <span class="input-wrap">
+                  <input name="centroid_lon" type="number" min="-180" max="180" step="any" placeholder="مثال: 31.24" required>
+                  <span class="input-unit">°</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="ارتفاع الأرض" data-en="Land elevation">ارتفاع الأرض</span>
+                <span class="field-help" data-ar="ارتفاع موقعك عن سطح البحر" data-en="How high your land is above sea level">ارتفاع موقعك عن سطح البحر</span>
+                <span class="input-wrap">
+                  <input name="elevation_m" type="number" step="any" placeholder="مثال: 25" required>
+                  <span class="input-unit">m</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend>
+              <span class="group-icon" aria-hidden="true">⌁</span>
+              <span data-ar="بيانات التربة" data-en="Soil information">بيانات التربة</span>
+            </legend>
+            <p class="group-description" data-ar="تجد هذه القيم عادةً في تحليل عينة التربة. أدخل القياسات المتوفرة لديك." data-en="These values are usually found in a soil test. Enter the measurements you have.">تجد هذه القيم عادةً في تحليل عينة التربة. أدخل القياسات المتوفرة لديك.</p>
+            <div class="field-grid">
+              <label class="field">
+                <span class="field-label" data-ar="حموضة التربة (pH)" data-en="Soil acidity (pH)">حموضة التربة (pH)</span>
+                <span class="field-help" data-ar="مقياس الحموضة من 0 إلى 14" data-en="Acidity scale from 0 to 14">مقياس الحموضة من 0 إلى 14</span>
+                <span class="input-wrap">
+                  <input name="soil_ph_h2o_0_5cm" type="number" min="0" max="14" step="any" placeholder="مثال: 6.5" required>
+                  <span class="input-unit">pH</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="النيتروجين الكلي" data-en="Total nitrogen">النيتروجين الكلي</span>
+                <span class="field-help" data-ar="كمية النيتروجين في التربة" data-en="Amount of nitrogen in the soil">كمية النيتروجين في التربة</span>
+                <span class="input-wrap">
+                  <input name="soil_total_n_g_kg_0_5cm" type="number" step="any" placeholder="مثال: 1.5" required>
+                  <span class="input-unit">g/kg</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="الكربون العضوي" data-en="Soil organic carbon">الكربون العضوي</span>
+                <span class="field-help" data-ar="محتوى الكربون العضوي بالتربة" data-en="Organic carbon content in the soil">محتوى الكربون العضوي بالتربة</span>
+                <span class="input-wrap">
+                  <input name="soil_soc_g_kg_0_5cm" type="number" step="any" placeholder="مثال: 20" required>
+                  <span class="input-unit">g/kg</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="قدرة التربة على الاحتفاظ بالعناصر (CEC)" data-en="Nutrient-holding capacity (CEC)">قدرة التربة على الاحتفاظ بالعناصر (CEC)</span>
+                <span class="field-help" data-ar="السعة التبادلية الكاتيونية" data-en="Cation exchange capacity">السعة التبادلية الكاتيونية</span>
+                <span class="input-wrap">
+                  <input name="soil_cec_cmol_kg_0_5cm" type="number" step="any" placeholder="مثال: 15" required>
+                  <span class="input-unit">cmol/kg</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="نسبة الطين" data-en="Clay content">نسبة الطين</span>
+                <span class="field-help" data-ar="النسبة المئوية للطين في التربة" data-en="Percentage of clay in the soil">النسبة المئوية للطين في التربة</span>
+                <span class="input-wrap">
+                  <input name="soil_clay_pct_0_5cm" type="number" min="0" max="100" step="any" placeholder="مثال: 30" required>
+                  <span class="input-unit">%</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="نسبة الرمل" data-en="Sand content">نسبة الرمل</span>
+                <span class="field-help" data-ar="النسبة المئوية للرمل في التربة" data-en="Percentage of sand in the soil">النسبة المئوية للرمل في التربة</span>
+                <span class="input-wrap">
+                  <input name="soil_sand_pct_0_5cm" type="number" min="0" max="100" step="any" placeholder="مثال: 40" required>
+                  <span class="input-unit">%</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="كثافة التربة" data-en="Soil bulk density">كثافة التربة</span>
+                <span class="field-help" data-ar="كثافة الطبقة السطحية" data-en="Density of the topsoil">كثافة الطبقة السطحية</span>
+                <span class="input-wrap">
+                  <input name="soil_bulk_density_kg_dm3_0_5cm" type="number" step="any" placeholder="مثال: 1.3" required>
+                  <span class="input-unit">kg/dm³</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="كثافة الكربون العضوي" data-en="Organic carbon density">كثافة الكربون العضوي</span>
+                <span class="field-help" data-ar="كثافة الكربون في حجم التربة" data-en="Carbon density by soil volume">كثافة الكربون في حجم التربة</span>
+                <span class="input-wrap">
+                  <input name="soil_org_c_density_kg_m3_0_5cm" type="number" step="any" placeholder="مثال: 20" required>
+                  <span class="input-unit">kg/m³</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="نسبة الحصى" data-en="Coarse fragments">نسبة الحصى</span>
+                <span class="field-help" data-ar="نسبة القطع الصخرية في التربة" data-en="Percentage of coarse rock fragments">نسبة القطع الصخرية في التربة</span>
+                <span class="input-wrap">
+                  <input name="soil_coarse_frag_pct_0_5cm" type="number" min="0" max="100" step="any" placeholder="مثال: 5" required>
+                  <span class="input-unit">%</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend>
+              <span class="group-icon" aria-hidden="true">☼</span>
+              <span data-ar="بيانات الطقس" data-en="Weather information">بيانات الطقس</span>
+            </legend>
+            <p class="group-description" data-ar="أدخل متوسطات الطقس المتوقعة لموقعك وموسم الزراعة." data-en="Enter the expected weather averages for your location and growing season.">أدخل متوسطات الطقس المتوقعة لموقعك وموسم الزراعة.</p>
+            <div class="field-grid">
+              <label class="field">
+                <span class="field-label" data-ar="متوسط درجة الحرارة" data-en="Average temperature">متوسط درجة الحرارة</span>
+                <span class="field-help" data-ar="متوسط الحرارة خلال الموسم" data-en="Average temperature during the season">متوسط الحرارة خلال الموسم</span>
+                <span class="input-wrap">
+                  <input name="temp_mean_c" type="number" step="any" placeholder="مثال: 25" required>
+                  <span class="input-unit">°C</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="أعلى درجة حرارة" data-en="Maximum temperature">أعلى درجة حرارة</span>
+                <span class="field-help" data-ar="أعلى حرارة متوقعة خلال الموسم" data-en="Highest expected temperature during the season">أعلى حرارة متوقعة خلال الموسم</span>
+                <span class="input-wrap">
+                  <input name="temp_max_c" type="number" step="any" placeholder="مثال: 32" required>
+                  <span class="input-unit">°C</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="أقل درجة حرارة" data-en="Minimum temperature">أقل درجة حرارة</span>
+                <span class="field-help" data-ar="أقل حرارة متوقعة خلال الموسم" data-en="Lowest expected temperature during the season">أقل حرارة متوقعة خلال الموسم</span>
+                <span class="input-wrap">
+                  <input name="temp_min_c" type="number" step="any" placeholder="مثال: 18" required>
+                  <span class="input-unit">°C</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="الرطوبة" data-en="Humidity">الرطوبة</span>
+                <span class="field-help" data-ar="متوسط الرطوبة النسبية" data-en="Average relative humidity">متوسط الرطوبة النسبية</span>
+                <span class="input-wrap">
+                  <input name="humidity_pct" type="number" min="0" max="100" step="any" placeholder="مثال: 60" required>
+                  <span class="input-unit">%</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="كمية الأمطار" data-en="Rainfall">كمية الأمطار</span>
+                <span class="field-help" data-ar="إجمالي الأمطار خلال الموسم" data-en="Total rainfall during the season">إجمالي الأمطار خلال الموسم</span>
+                <span class="input-wrap">
+                  <input name="rainfall_mm" type="number" min="0" step="any" placeholder="مثال: 800" required>
+                  <span class="input-unit">mm</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="معدل الأمطار اليومي" data-en="Daily rainfall proxy">معدل الأمطار اليومي</span>
+                <span class="field-help" data-ar="متوسط الأمطار لكل يوم" data-en="Average rainfall per day">متوسط الأمطار لكل يوم</span>
+                <span class="input-wrap">
+                  <input name="rain_days_proxy_mm_per_day" type="number" min="0" step="any" placeholder="مثال: 3" required>
+                  <span class="input-unit">mm/day</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="الإشعاع الشمسي" data-en="Solar radiation">الإشعاع الشمسي</span>
+                <span class="field-help" data-ar="متوسط الطاقة الشمسية اليومية" data-en="Average daily solar energy">متوسط الطاقة الشمسية اليومية</span>
+                <span class="input-wrap">
+                  <input name="solar_mj_m2_day" type="number" min="0" step="any" placeholder="مثال: 18" required>
+                  <span class="input-unit">MJ/m²/day</span>
+                </span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-ar="سرعة الرياح" data-en="Wind speed">سرعة الرياح</span>
+                <span class="field-help" data-ar="متوسط سرعة الرياح" data-en="Average wind speed">متوسط سرعة الرياح</span>
+                <span class="input-wrap">
+                  <input name="wind_m_s" type="number" min="0" step="any" placeholder="مثال: 2" required>
+                  <span class="input-unit">m/s</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <p class="privacy-note">
+              <span aria-hidden="true">▣</span>
+              <span data-ar="يتم حفظ المدخلات ونتيجة التوقع في قاعدة بيانات المشروع." data-en="Your inputs and prediction are saved in the project database.">يتم حفظ المدخلات ونتيجة التوقع في قاعدة بيانات المشروع.</span>
+            </p>
+            <button class="submit-button" id="submit-button" type="submit">
+              <span class="button-label" data-ar="اعرض اقتراحات المحاصيل" data-en="Show crop suggestions">اعرض اقتراحات المحاصيل</span>
+              <span aria-hidden="true">←</span>
+            </button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="results-section" id="results" aria-labelledby="results-title" hidden>
+        <div class="results-heading">
+          <span class="section-kicker" data-ar="نتيجة التحليل" data-en="Your results">نتيجة التحليل</span>
+          <h2 id="results-title" data-ar="اقتراحات تناسب بياناتك" data-en="Suggestions for your conditions">اقتراحات تناسب بياناتك</h2>
+          <p data-ar="هذه اقتراحات النموذج بناءً على المعلومات التي أدخلتها. الاحتمالات تقديرية وليست ضمانًا للنتيجة." data-en="These are model suggestions based on your details. Probabilities are estimates, not a guarantee.">هذه اقتراحات النموذج بناءً على المعلومات التي أدخلتها. الاحتمالات تقديرية وليست ضمانًا للنتيجة.</p>
+        </div>
+        <div class="results-meta" id="results-meta"></div>
+        <div class="results-grid" id="results-list"></div>
+        <p class="results-note" id="weather-note"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand-footer" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 27V14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M16 19c-6.2.1-9.2-3-9.2-8.5 5.6-.1 9.2 2.8 9.2 8.5Z" fill="currentColor" opacity=".8"/>
+            <path d="M16 15c.2-5.8 3.4-9 9.2-9 .1 5.6-2.9 9-9.2 9Z" fill="currentColor"/>
+            <path d="M10 27h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Smart Crop</span>
+      </a>
+      <p data-ar="اقتراحات أذكى لمستقبل زراعي أفضل." data-en="Smarter suggestions for a greener future.">اقتراحات أذكى لمستقبل زراعي أفضل.</p>
+    </footer>
+  </body>
+</html>
