@@ -102,7 +102,7 @@ function makeResultCard(item, index) {
 }
 
 function renderResults(result) {
-  resultsMeta.textContent = `${translations[currentLanguage].request} #${result.prediction_id}`;
+  resultsMeta.textContent = `${translations[currentLanguage].request} #${result.input_year}`;
   resultsList.replaceChildren(...result.top_predictions.map(makeResultCard));
   weatherNote.textContent = translations[currentLanguage].weatherNote;
   resultsSection.hidden = false;
